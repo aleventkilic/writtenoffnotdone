@@ -279,6 +279,7 @@
     <p class="kicker">The toolkit</p>
     <h2 class="h2">Thirteen tools. Use them the day the book arrives.</h2>
     <p class="lede">Checklists, scripts, scorecards, and AI prompts. The same ones the author used in his own search, not theory from a coaching course.</p>
+    <p style="margin-top:22px;"><a class="btn btn-ember" href="toolkit-a.html">Try Toolkit A free: the resume audit &rarr;</a></p>
     <div class="tk-grid" id="toolkits"></div>
   </div>
 </section>
@@ -405,13 +406,14 @@
   const tkGrid = document.getElementById('toolkits');
   toolkits.forEach((label, i) => {
     const letter = String.fromCharCode(65 + i);
-    const card = document.createElement('div');
+    const card = document.createElement(i === 0 ? 'a' : 'div');
+    if (i === 0) { card.href = 'toolkit-a.html'; card.style.textDecoration = 'none'; card.style.color = 'inherit'; card.style.display = 'block'; }
     card.className = 'tk-card';
     card.innerHTML = `<div class="tk-top">
         <svg class="tk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg>
         <span class="tk-letter">Toolkit ${letter}</span>
       </div>
-      <p class="tk-label">${label}</p>`;
+      <p class="tk-label">${label}</p>${i === 0 ? '<p class="tk-label" style="margin-top:8px;color:var(--ember);font-size:.88rem;">Free: view the 10 checks &rarr;</p>' : ''}`;
     tkGrid.appendChild(card);
   });
 
